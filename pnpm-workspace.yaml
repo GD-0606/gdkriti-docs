@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: false
+# Our own packages: install fresh releases straight away (no waiting period).
+minimumReleaseAgeExclude:
+  - '@gdkriti/*'
+# Don't auto-install optional peers: every dependency is explicit.
+autoInstallPeers: false
