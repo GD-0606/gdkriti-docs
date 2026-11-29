@@ -1,0 +1,90 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting Started" />
+
+# Getting Started
+
+## 1. Install
+
+```powershell
+pnpm add @gdkriti/ui @gdkriti/tokens
+```
+
+`react`, `react-dom` and `@gdkriti/tokens` are **peer dependencies** of `@gdkriti/ui`.
+Your app installs them, so there is only one copy of React and one set of theme variables.
+
+## 2. Import the CSS
+
+Import both files once, at your app's entry point (for example `src/main.tsx`):
+
+```ts
+import '@gdkriti/tokens/tokens.css'; // theme variables (--gd-*)
+import '@gdkriti/ui/styles.css'; // component styles
+```
+
+`styles.css` is already compiled, so your app does **not** need Tailwind to use the
+components. It has no global CSS reset, so it will not change your existing styles.
+
+## 3. Use a component
+
+```tsx
+import { Button } from '@gdkriti/ui';
+
+export function SaveBar({ saving }: { saving: boolean }) {
+  return (
+    <Button variant="primary" loading={saving}>
+      Save
+    </Button>
+  );
+}
+```
+
+## 4. Pick a theme
+
+Set `data-theme` on `<html>` (or any parent element):
+
+```html
+<html data-theme="dark"></html>
+```
+
+If you don't set `data-theme`, the theme follows the OS setting (`prefers-color-scheme`).
+
+## 5. Use tokens in your own code
+
+### Tailwind v3: the preset
+
+```ts
+// tailwind.config.ts
+import { tailwindPreset } from '@gdkriti/tokens/tailwind-preset';
+import type { Config } from 'tailwindcss';
+
+export default {
+  presets: [tailwindPreset],
+  content: ['./src/**/*.tsx'],
+} satisfies Config;
+```
+
+Now `bg-primary`, `text-foreground`, `p-4`, `rounded-md` and friends use GDkriti tokens.
+The preset **replaces** Tailwind's colours with semantic ones only (no raw `blue-500`),
+so everything you build follows the theme. Spacing, radius, fonts and shadows are
+**extended**, so Tailwind's defaults stay available.
+
+### Tailwind v4: the CSS theme
+
+```css
+/* src/index.css */
+@import 'tailwindcss';
+@import '@gdkriti/tokens/tokens.css';
+@import '@gdkriti/tokens/tailwind.css';
+```
+
+### Without Tailwind: `cssVar()`
+
+```tsx
+import { cssVar } from '@gdkriti/tokens';
+
+<div style={{ color: cssVar('color.foreground'), padding: cssVar('spacing.4') }} />;
+```
+
+`cssVar` returns `var(--gd-…)`, so the value changes with the theme automatically. Token
+paths are typed, so a typo like `'color.primry'` is a TypeScript error.

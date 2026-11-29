@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { PaletteColors, SemanticColors, Shadows } from './tokens/ColorSwatches';
+import { RadiusScale, SpacingScale } from './tokens/SpacingScale';
+import { FontFamilies, FontSizes, FontWeights, LineHeights } from './tokens/TypographyScale';
+
+<Meta title="Design Tokens" />
+
+# Design Tokens
+
+Every table on this page is generated from the published `@gdkriti/tokens` package, so it is
+always in sync with the version this site installs. Switch the theme in the toolbar to see
+semantic colours and shadows change.
+
+Use tokens through Tailwind classes (`bg-primary`, `p-4`), CSS variables
+(`var(--gd-color-primary)`) or `cssVar('color.primary')`. See **Getting Started**.
+
+## Colour
+
+Use **semantic** colours in components. They describe a job (`primary`, `danger`,
+`muted-foreground`), and each theme gives them a different value.
+
+<SemanticColors />
+
+The **palette** is the raw colour scale the themes are built from. It is the same in every
+theme, so using it directly would break dark mode. Prefer semantic colours.
+
+<PaletteColors />
+
+## Spacing
+
+<SpacingScale />
+
+## Radius
+
+<RadiusScale />
+
+## Typography
+
+<FontFamilies />
+
+<FontSizes />
+
+<FontWeights />
+
+<LineHeights />
+
+## Shadows
+
+<Shadows />

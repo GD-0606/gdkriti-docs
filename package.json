@@ -1,0 +1,41 @@
+{
+  "name": "gdkriti-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Storybook catalogue for the GDkriti UI library. Installs @gdkriti/ui and @gdkriti/tokens from npm, like an outside user.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build-storybook"
+  },
+  "dependencies": {
+    "@gdkriti/tokens": "^0.1.0",
+    "@gdkriti/ui": "^0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@gdkriti/config": "^0.1.0",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-themes": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.1",
+    "storybook": "^10.6.9",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

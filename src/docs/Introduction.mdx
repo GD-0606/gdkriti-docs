@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# GDkriti
+
+**कृति · creations by GD**
+
+GDkriti (कृति means "creation") is an accessible, enterprise-grade React component library
+built with TypeScript and Tailwind. This site is its catalogue: every component, its props,
+and live examples you can play with.
+
+## What you get
+
+- **Accessible by default.** Keyboard support, ARIA and screen reader labels are part of
+  "done". Every story here runs axe checks in the **Accessibility** panel.
+- **Design tokens.** Colours, spacing, radius, typography and shadows as CSS variables
+  (`--gd-*`), TypeScript values and a Tailwind preset.
+- **Light and dark themes.** Switch with the theme button in the toolbar above.
+- **Headless hooks.** Behaviour lives in `@gdkriti/ui/core` with no styles, so you can build
+  your own look on top of it.
+
+## The packages
+
+GDkriti is a polyrepo. Each repo talks to the others only through published npm versions,
+and dependencies point one way: docs → ui → tokens → config.
+
+| Package           | What it does                                                             |
+| ----------------- | ------------------------------------------------------------------------ |
+| `@gdkriti/config` | Shared ESLint, TypeScript, Prettier and Vitest presets                   |
+| `@gdkriti/tokens` | Design tokens as CSS variables, TypeScript and a Tailwind preset         |
+| `@gdkriti/ui`     | Styled components, plus headless hooks in `@gdkriti/ui/core`             |
+| gdkriti-docs      | This Storybook. It installs `@gdkriti/ui` and `@gdkriti/tokens` from npm |
+
+## Install
+
+Needs React 18 or 19. Install both packages: `@gdkriti/tokens` is a peer dependency of
+`@gdkriti/ui`, so your app always has exactly one set of theme variables.
+
+```powershell
+pnpm add @gdkriti/ui @gdkriti/tokens
+```
+
+Then import the CSS once and use a component:
+
+```tsx
+import '@gdkriti/tokens/tokens.css';
+import '@gdkriti/ui/styles.css';
+
+import { Button } from '@gdkriti/ui';
+
+export function App() {
+  return <Button variant="primary">Save</Button>;
+}
+```
+
+Next: **Getting Started** covers theming and Tailwind, **Design Tokens** lists every token,
+and **Components** has the stories.

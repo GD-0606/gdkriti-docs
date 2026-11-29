@@ -1,0 +1,8 @@
+/* Storybook only: paint the canvas and docs pages with the active theme so light/dark is visible. */
+body,
+.sb-show-main,
+.docs-story {
+  background-color: var(--gd-color-background);
+  color: var(--gd-color-foreground);
+  font-family: var(--gd-font-family-sans);
+}
